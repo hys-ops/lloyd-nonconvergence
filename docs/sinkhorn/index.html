@@ -19,20 +19,36 @@ footer{border-top:1px solid var(--border);color:var(--muted)}@media(max-width:52
 .case-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem}.case-grid article{padding:1rem;background:white;border:1px solid var(--border);border-radius:.6rem}.case-grid h3{margin:0}.case-grid p{margin:.4rem 0 0}
 </style>
 <style id="opening-equation-style">
-.paper-opening-equation{box-sizing:border-box;display:block;max-inline-size:48rem;margin:1.05rem 0 1.25rem;padding:.75rem clamp(.75rem,2vw,1.05rem);border:1px solid #d3cdbf;border-inline-start:3px solid #46584a;border-radius:0;background:#f7f5ef;color:#252722;text-align:start}
-.paper-opening-equation .opening-kicker{display:block;font:650 .8rem/1.35 system-ui,sans-serif;letter-spacing:.025em;margin:0 0 .38rem;color:#3d4e40}
-.paper-opening-equation .opening-formula{display:block;font:400 clamp(1.13rem,2.7vw,1.52rem)/1.42 'Cambria Math','STIX Two Math',Georgia,serif;overflow-wrap:anywhere;margin:0}
-.paper-opening-equation .opening-caption{font:400 .93rem/1.5 system-ui,sans-serif;margin:.44rem 0 0;max-inline-size:68ch;color:#45463e}
+.paper-opening-equation{box-sizing:border-box;display:block;max-inline-size:48rem;margin:1.05rem 0 1.25rem;padding:.82rem clamp(.72rem,2vw,1.08rem);border:1px solid #d3cdbf;border-inline-start:3px solid #46584a;border-radius:0;background:#f6f4ed;color:#252722;text-align:start}
+.paper-opening-equation .opening-kicker{display:block;font:650 .88rem/1.35 system-ui,sans-serif;margin:0 0 .68rem;color:#36483b}
+.paper-opening-equation .opening-caption{font:400 .93rem/1.5 system-ui,sans-serif;margin:.62rem 0 0;max-inline-size:68ch;color:#45463e}
+.paper-opening-equation .eq-cell{min-inline-size:0;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;border:1px solid #b7bbae;background:#fdfcf8;padding:.62rem .32rem;text-align:center;color:#242823}
+.paper-opening-equation .eq-name{display:block;color:#3e5142;font:650 clamp(.69rem,2.7vw,.93rem)/1.22 system-ui,sans-serif;margin:0 .24rem .55rem;padding-bottom:.4rem;border-bottom:1px solid #d4d6cc}
+.paper-opening-equation .opening-formula{display:block;font:400 clamp(1.03rem,4.1vw,1.54rem)/1.43 'Cambria Math','STIX Two Math',Georgia,serif;overflow-wrap:anywhere;margin:0}
+.paper-opening-equation .eq-symbol{align-self:center;justify-self:center;margin:0;color:#3e5142;font:400 clamp(1.16rem,5vw,1.8rem)/1 'Cambria Math',Georgia,serif}
+.paper-opening-equation .eq-row{display:grid;grid-template-columns:minmax(0,1fr) clamp(1.25rem,7vw,2.5rem) minmax(0,1fr);align-items:stretch}
+.paper-opening-equation .eq-center{display:grid;gap:.72rem}
+.paper-opening-equation .eq-emphasis{border-color:#748477;background:#e8ede5}
+.paper-opening-equation .eq-conclusion{width:min(100%,34rem);margin-inline:auto}
+.paper-opening-equation .eq-line{display:block}
+.paper-opening-equation .eq-small{font-size:.81em;color:#4f594e}
 .paper-opening-equation sub,.paper-opening-equation sup{line-height:0}
+@media(max-width:365px){.paper-opening-equation .opening-formula{font-size:1rem}.paper-opening-equation .eq-name{font-size:.69rem}}
 </style>
+<style id="sink-speed-style">.sink-speed{margin:1rem 0 1.15rem}.sink-speed-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem}.sink-speed-grid>div{padding:.68rem .6rem;border:1px solid #ccc8b8;background:#f7f5ee;color:#27382c}.sink-speed-grid strong{display:block;font:500 clamp(1.58rem,4.3vw,2.45rem)/1 Georgia,serif;margin-bottom:.42rem}.sink-speed-grid span,.sink-speed-grid small{display:block;font-size:.79rem;line-height:1.38}.sink-speed-grid small{margin-top:.3rem;color:#555b50}.sink-speed>p{font-size:.88rem;max-width:72ch;margin:.65rem 0 0}@media(max-width:450px){.sink-speed-grid{gap:.35rem}.sink-speed-grid>div{padding:.54rem .36rem}.sink-speed-grid strong{font-size:1.55rem}.sink-speed-grid span,.sink-speed-grid small{font-size:.72rem}}</style>
 </head>
 <body>
 <main><header>
 <p class="tag">Optimal transport · Research preview</p>
 <h1>Residual Sinkhorn 0.3.0</h1>
+<section class="sink-speed" aria-label="Measured performance"><div class="sink-speed-grid">
+<div><strong>3.93×</strong><span>Implicit plan, irregular targets</span><small>2.211 → 0.563 s</small></div>
+<div><strong>2.89×</strong><span>Dense solver, eight warm-cache inputs</span><small>26.75 → 9.26 ms</small></div>
+<div><strong>35%</strong><span>Less time in a full registration run</span><small>26.17 → 17.13 ms</small></div>
+</div><p>The first is a separate large workload with 524,288 targets and 32 queries, returning scaling factors rather than every coupling entry. The two dense timings compare the 0.3.0 candidate with stock POT at the same marginal tolerance. <a href="https://github.com/hys-ops/lloyd-nonconvergence/blob/main/notes/sinkhorn/README.md">Large-workload evidence</a> · <a href="#warm-start">Dense timings and limitations</a></p></section>
 <section class="paper-opening-equation" aria-label="A marginal residual bounds the whole plan">
 <strong class="opening-kicker">A marginal residual bounds the whole plan</strong>
-<div class="opening-formula">TV(P,Q) ≤ C<sub>R</sub> ‖r(P) − p‖<sub>TV</sub></div>
+<div class="eq-row"><div class="eq-cell"><span class="eq-name">Whole-plan error</span><div class="opening-formula">TV(P,Q)</div></div><span class="eq-symbol" aria-label="at most">≤</span><div class="eq-cell"><span class="eq-name">Row residual</span><div class="opening-formula">C<sub>R</sub> ‖r(P) − p‖<sub>TV</sub></div></div></div>
 <p class="opening-caption">For a positive-kernel scaling P with the correct column marginal, the row residual controls its distance from the exact scaling Q. With R rows, C<sub>R</sub> = min{R−1, (1+t)/2}; t is at least the square root of the largest kernel cross ratio.</p>
 </section>
 
