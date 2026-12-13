@@ -1,5 +1,14 @@
 # Velocity stability on the overlap of semi-geostrophic vortex patches
 
+## Compare the velocities on their common patch
+
+$$
+\rho\int_{E_t\cap B}|u_{p_t}-u_q|^2\,dy\le4R_h^2\sqrt{\pi\rho\,\ell\,\mathcal I_0}
+$$
+
+Under the symmetry and support hypotheses below, the initial impulse excess controls the velocity difference where the two patches overlap, for almost every time.
+
+
 [Complete written proof (PDF)](semigeostrophic-vortex-patches-proof.pdf)
 
 **Theorem.** Let the physical reference measure be uniform on a bounded convex body in $\mathbb R^3$, invariant under rotations about the vertical axis, with horizontal radius $R_h$. Let $p_t=\rho\,\mathbf 1_{E_t}$ be a renormalized probability-density solution of the incompressible semi-geostrophic equation in geostrophic coordinates, with constant patch density $\rho>0$ and uniformly finite second moments on bounded time intervals. Assume the initial vertical support lies in an interval of length $\ell$.
