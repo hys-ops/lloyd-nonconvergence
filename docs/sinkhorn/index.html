@@ -18,11 +18,24 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font
 footer{border-top:1px solid var(--border);color:var(--muted)}@media(max-width:520px){ul{padding-left:1.2rem}table{min-width:29rem}}
 .case-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem}.case-grid article{padding:1rem;background:white;border:1px solid var(--border);border-radius:.6rem}.case-grid h3{margin:0}.case-grid p{margin:.4rem 0 0}
 </style>
+<style id="opening-equation-style">
+.paper-opening-equation{box-sizing:border-box;display:block;max-inline-size:48rem;margin:1.05rem 0 1.25rem;padding:.75rem clamp(.75rem,2vw,1.05rem);border:1px solid #d3cdbf;border-inline-start:3px solid #46584a;border-radius:0;background:#f7f5ef;color:#252722;text-align:start}
+.paper-opening-equation .opening-kicker{display:block;font:650 .8rem/1.35 system-ui,sans-serif;letter-spacing:.025em;margin:0 0 .38rem;color:#3d4e40}
+.paper-opening-equation .opening-formula{display:block;font:400 clamp(1.13rem,2.7vw,1.52rem)/1.42 'Cambria Math','STIX Two Math',Georgia,serif;overflow-wrap:anywhere;margin:0}
+.paper-opening-equation .opening-caption{font:400 .93rem/1.5 system-ui,sans-serif;margin:.44rem 0 0;max-inline-size:68ch;color:#45463e}
+.paper-opening-equation sub,.paper-opening-equation sup{line-height:0}
+</style>
 </head>
 <body>
 <main><header>
 <p class="tag">Optimal transport · Research preview</p>
 <h1>Residual Sinkhorn 0.3.0</h1>
+<section class="paper-opening-equation" aria-label="A marginal residual bounds the whole plan">
+<strong class="opening-kicker">A marginal residual bounds the whole plan</strong>
+<div class="opening-formula">TV(P,Q) ≤ C<sub>R</sub> ‖r(P) − p‖<sub>TV</sub></div>
+<p class="opening-caption">For a positive-kernel scaling P with the correct column marginal, the row residual controls its distance from the exact scaling Q. With R rows, C<sub>R</sub> = min{R−1, (1+t)/2}; t is at least the square root of the largest kernel cross ratio.</p>
+</section>
+
 <p>Faster dense NumPy calls with the same marginal tolerance, including warm starts used in repeated solves. Full transport-plan accuracy is available as a separate option.</p>
 <nav aria-label="On this page"><a href="#where-the-idea-came-from">Where the idea came from</a><a href="#downloads">Downloads</a><a href="#plan-tol">Who needs plan_tol?</a><a href="#case-studies">Case studies</a><a href="#warm-start">Warm-start results</a><a href="#benchmarks">Other benchmarks</a><a href="https://github.com/hys-ops/lloyd-nonconvergence/tree/main/notes/sinkhorn">Proof, downloads and source notes</a></nav>
 </header>
