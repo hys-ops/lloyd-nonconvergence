@@ -1,5 +1,14 @@
 # Sequential estimation of multivariate ranks
 
+## From prediction error to rank error
+
+$$
+\sum_{t=1}^{T}\mathbb E_P\,|S_{p_t}(Y_t)-S_{q_t}(Y_t)|^2\le16R^2\,\mathrm{KL}(P^{1:T}\Vert Q^{1:T})
+$$
+
+This compares ranks of the same observations under the true and predicted conditional densities, allowing dependent observations and using the reference-law hypotheses below.
+
+
 [Complete written proof (PDF)](sequential-multivariate-ranks-proof.pdf)
 
 How much does not knowing the correct predictive law change the multivariate rank of the **same observation**? Over a worst-case list of $M$ candidate path laws, the cumulative expected squared error over $T$ observations is of order $\min(T,\log M)$. Within a fixed smooth one-parameter family, the worst-case order is $\log(1+T)$ even for observations that are i.i.d. conditional on the parameter.
