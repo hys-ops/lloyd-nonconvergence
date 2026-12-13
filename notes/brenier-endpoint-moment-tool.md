@@ -1,5 +1,14 @@
 # The Brenier endpoint-moment tool
 
+## The finite endpoint-moment estimate
+
+$$
+\sum_i \frac{|A_i-B_i|^2}{a_i+b_i} \le R^2\sum_i\frac{(a_i-b_i)^2}{a_i+b_i}
+$$
+
+The two power partitions use the same sites and the same uniform source in a radius-R ball. The cell masses are aᵢ,bᵢ, their raw moments are Aᵢ,Bᵢ, and terms with zero denominator are omitted.
+
+
 The [technical note (PDF)](../Brenier_Endpoint_Moment_Tool.pdf) extracts a finite comparison of raw cell moments from the midpoint coupling in [Section 4 of the source preprint](https://github.com/openai/math/blob/4eaee87548250b2682affda7d05d947c05554bae/preprints/Sharp-One-Third-Stability-of-Brenier-Maps-September-25-2026/build/source/sections/moments.tex#L8-L32). Under uniform volume on a compact convex body, the estimate compares two collections of power cells at the same sites, including cells that vanish at one endpoint. It replaces the differentiated cell-mass calculation in an alternate proof of the same one-third stability theorem.
 
 [Read the full 14-page alternate proof (PDF)](../Brenier_One_Third_Stability_Alternate_Proof.pdf). This AI-assisted revision proves the same theorem as the 18-page source preprint; §4 gives the replacement for the differentiated cell-mass argument. The main upper bound, with the manuscript’s explicit constant, and the sharpness of the exponent are now verified in Lean 4.33.1.
