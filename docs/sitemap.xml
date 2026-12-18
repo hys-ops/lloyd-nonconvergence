@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://hys-ops.github.io/lloyd-nonconvergence/</loc>
+  </url>
+  <url>
+    <loc>https://hys-ops.github.io/lloyd-nonconvergence/brenier/</loc>
+  </url>
+  <url>
+    <loc>https://hys-ops.github.io/lloyd-nonconvergence/semigeostrophic-vortex-patches/</loc>
+  </url>
+  <url>
+    <loc>https://hys-ops.github.io/lloyd-nonconvergence/sequential-multivariate-ranks/</loc>
+  </url>
+  <url>
+    <loc>https://hys-ops.github.io/lloyd-nonconvergence/sinkhorn/</loc>
+  </url>
+  <url>
+    <loc>https://hys-ops.github.io/lloyd-nonconvergence/sinkhorn/cases/mnist/</loc>
+  </url>
+  <url>
+    <loc>https://hys-ops.github.io/lloyd-nonconvergence/sinkhorn/cases/point-cloud/</loc>
+  </url>
+  <url>
+    <loc>https://hys-ops.github.io/lloyd-nonconvergence/sinkhorn/cases/rgb/</loc>
+  </url>
+  <url>
+    <loc>https://hys-ops.github.io/lloyd-nonconvergence/sinkhorn/cases/small-matrices/</loc>
+  </url>
+</urlset>
